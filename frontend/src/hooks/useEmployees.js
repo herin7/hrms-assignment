@@ -3,7 +3,7 @@ import api from "../utils/api";
 import toast from "react-hot-toast";
 
 export function useEmployees() {
-  const [employees, setEmployees] = useState([]);
+  const [employees=[], setEmployees] = useState([]);
   const [loading, setLoading] = useState(true);
 
   const fetchEmployees = useCallback(async () => {

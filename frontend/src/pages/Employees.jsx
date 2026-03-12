@@ -7,12 +7,12 @@ import EmptyState from "../components/EmptyState";
 import toast from "react-hot-toast";
 
 export default function Employees() {
-  const { employees, loading, addEmployee, deleteEmployee } = useEmployees();
+  const { employees = [], loading, addEmployee, deleteEmployee } = useEmployees();
   const [modalOpen, setModalOpen] = useState(false);
   const [deletingId, setDeletingId] = useState(null);
   const [search, setSearch] = useState("");
 
-  const filtered = employees.filter(
+  const filtered = (employees || []).filter(
     (e) =>
       e.name.toLowerCase().includes(search.toLowerCase()) ||
       e.employeeId.toLowerCase().includes(search.toLowerCase()) ||
