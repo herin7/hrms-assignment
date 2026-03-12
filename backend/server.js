@@ -10,7 +10,16 @@ const errorHandler = require("./middleware/errorHandler");
 
 const app = express();
 
-app.use(cors({ origin: process.env.CLIENT_URL || "*" }));
+app.use(cors({
+  origin: [
+    "https://hrms-assignment-beta.vercel.app",
+    "http://localhost:5173"
+  ],
+  methods: ["GET","POST","PUT","DELETE"],
+  credentials: true
+}));
+
+app.options("*", cors());
 app.use(express.json());
 
 app.use("/api/employees", employeeRoutes);
